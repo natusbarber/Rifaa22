@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Rifa Samsung A02s</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#0e0e0e;
+color:white;
+text-align:center;
+margin:0;
+padding:0;
+}
+
+h1{
+margin-top:20px;
+}
+
+img{
+width:220px;
+border-radius:12px;
+margin-top:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.6);
+}
+
+.preco{
+font-size:18px;
+margin-top:10px;
+}
+
+.restantes{
+margin-top:10px;
+font-size:16px;
+color:#00ff9c;
+}
+
+.barra{
+width:80%;
+height:20px;
+background:#333;
+margin:15px auto;
+border-radius:20px;
+overflow:hidden;
+}
+
+.progresso{
+height:100%;
+background:#00c853;
+width:0%;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:10px;
+max-width:500px;
+margin:auto;
+padding:20px;
+}
+
+.numero{
+background:#2ecc71;
+padding:18px;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.numero small{
+display:block;
+font-size:10px;
+}
+
+.vendido{
+background:#e74c3c;
+cursor:not-allowed;
+}
+
+.pix{
+margin-top:10px;
+font-size:14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>📱 Rifa Samsung A02s</h1>
+
+<img src="celular.jpg">
+
+<div class="preco">💰 Número: R$10</div>
+
+<div class="restantes" id="restantes"></div>
+
+<div class="barra">
+<div class="progresso" id="progresso"></div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="pix">
+PIX: 11977126839
+</div>
+
+<script>
+
+let grid = document.getElementById("grid")
+
+let dados = JSON.parse(localStorage.getItem("rifa")) || {}
+
+function atualizar(){
+
+let vendidos = Object.keys(dados).length
+let restantes = 50 - vendidos
+
+document.getElementById("restantes").innerText =
+"🎟️ Restam "+restantes+" números"
+
+let porcentagem = (vendidos/50)*100
+
+document.getElementById("progresso").style.width =
+porcentagem+"%"
+
+}
+
+for(let i=1;i<=50;i++){
+
+let num = i.toString().padStart(2,'0')
+
+let box = document.createElement("div")
+
+box.className="numero"
+
+if(dados[num]){
+
+box.classList.add("vendido")
+
+box.innerHTML = num+"<small>"+dados[num]+"</small>"
+
+}else{
+
+box.innerText=num
+
+}
+
+box.onclick=function(){
+
+if(dados[num]){
+
+alert("Número já reservado por "+dados[num])
+return
+
+}
+
+let nome = prompt("Digite seu nome")
+
+if(!nome) return
+
+dados[num]=nome
+
+localStorage.setItem("rifa",JSON.stringify(dados))
+
+let telefone="5511977126839"
+
+let msg =
+"Olá! Reservei o número "+num+
+" da rifa do Samsung A02s. Meu nome é "+nome+
+". Vou fazer o PIX de R$10."
+
+window.open(
+"https://wa.me/"+telefone+"?text="+encodeURIComponent(msg)
+)
+
+location.reload()
+
+}
+
+grid.appendChild(box)
+
+}
+
+atualizar()
+
+</script>
+
+</body>
+</html>
